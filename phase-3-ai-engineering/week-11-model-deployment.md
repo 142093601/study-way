@@ -39,9 +39,15 @@ model = AutoModelForCausalLM.from_pretrained(
 - [ ] llama.cpp：CPU 推理优化
 - [ ] TGI（Text Generation Inference）
 
-**练习 — vLLM 部署**：
+**练习 — vLLM 部署（推荐用 WSL2 或 Linux 服务器）**：
+
+> ⚠️ vLLM 原生不支持 Windows，你需要以下方案之一：
+> - **方案 A（推荐）**：安装 WSL2（Windows Subsystem for Linux）
+> - **方案 B**：用 Docker Desktop 运行
+> - **方案 C**：用 Google Colab / 云服务器
+
 ```bash
-# 安装 vLLM
+# 方案 A：在 WSL2 中安装
 pip install vllm
 
 # 启动 OpenAI 兼容 API
@@ -49,14 +55,30 @@ python -m vllm.entrypoints.openai.api_server \
     --model Qwen/Qwen2-7B-Instruct \
     --host 0.0.0.0 \
     --port 8000
+```
 
-# 测试
-curl http://localhost:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "Qwen/Qwen2-7B-Instruct",
-    "messages": [{"role": "user", "content": "Hello!"}]
-  }'
+```powershell
+# 方案 B：用 Docker Desktop 运行
+docker run -d --gpus all ^
+  -p 8000:8000 ^
+  vllm/vllm-openai:latest ^
+  --model Qwen/Qwen2-7B-Instruct
+```
+
+```powershell
+# 测试（在 PowerShell 中）
+Invoke-WebRequest -Uri "http://localhost:8000/v1/chat/completions" `
+  -Method POST `
+  -ContentType "application/json" `
+  -Body '{"model":"Qwen/Qwen2-7B-Instruct","messages":[{"role":"user","content":"Hello!"}]}'
+
+# 或者用 Python 测试
+python -c "
+import httpx
+r = httpx.post('http://localhost:8000/v1/chat/completions',
+    json={'model':'Qwen/Qwen2-7B-Instruct','messages':[{'role':'user','content':'Hello!'}]})
+print(r.json())
+"
 ```
 
 ### Day 4：模型服务架构

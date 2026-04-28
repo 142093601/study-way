@@ -12,32 +12,40 @@
 - [ ] .gitignore 最佳实践
 - [ ] Git Hooks（pre-commit）
 
-**练习**：
-```bash
+**练习（在 PowerShell 中执行）**：
+```powershell
 # 创建一个练习仓库，模拟多人协作
 git init git-practice
 cd git-practice
 
 # 创建 main 分支的初始提交
-echo "# Project" > README.md
-git add . && git commit -m "init"
+Set-Content -Path README.md -Value "# Project"
+git add .
+git commit -m "init"
 
 # 创建 feature 分支
 git checkout -b feature/add-login
-echo "def login(): pass" > auth.py
-git add . && git commit -m "feat: add login function"
+Set-Content -Path auth.py -Value "def login(): pass"
+git add .
+git commit -m "feat: add login function"
 
 # 回到 main，创建另一个 feature
 git checkout main
 git checkout -b feature/add-signup
-echo "def signup(): pass" > auth.py
-git add . && git commit -m "feat: add signup function"
+Set-Content -Path auth.py -Value "def signup(): pass"
+git add .
+git commit -m "feat: add signup function"
 
 # 合并并解决冲突
 git checkout main
 git merge feature/add-login
 git merge feature/add-signup  # 这里会有冲突，手动解决
 ```
+
+> **💡 PowerShell 提示**：
+> - `Set-Content` 替代 Linux 的 `echo ... > file`
+> - `Get-Content` 替代 Linux 的 `cat`
+> - `mkdir` 在 PowerShell 中也能用，不需要 `-p`
 
 ### Day 3-4：Docker
 - [ ] Docker 核心概念：镜像、容器、仓库
@@ -101,11 +109,30 @@ volumes:
   pgdata:
 ```
 
-### Day 5：Linux 基础
-- [ ] 常用命令：grep, find, awk, sed, curl
-- [ ] 进程管理：ps, top, kill
-- [ ] 文件权限：chmod, chown
-- [ ] SSH 基础
+### Day 5：Windows 命令行 & PowerShell 基础
+
+> 作为 Windows 开发者，PowerShell 是你的主力工具
+
+- [ ] PowerShell 基础命令
+- [ ] 文件操作：`Get-Content`, `Set-Content`, `Copy-Item`, `Remove-Item`
+- [ ] 进程管理：`Get-Process`, `Stop-Process`, `tasklist`, `taskkill`
+- [ ] 网络工具：`Test-Connection`（ping）, `Invoke-WebRequest`（curl 替代）
+- [ ] 环境变量：`$env:VARIABLE_NAME`
+- [ ] SSH 基础（连接远程服务器）
+
+**常用对照表**：
+
+| Linux/Mac | PowerShell | 说明 |
+|-----------|-----------|------|
+| `cat file` | `Get-Content file` | 查看文件 |
+| `echo "text" > file` | `Set-Content file "text"` | 写入文件 |
+| `ls` | `Get-ChildItem` / `ls` | 列出文件 |
+| `cp` | `Copy-Item` / `cp` | 复制 |
+| `rm` | `Remove-Item` / `rm` | 删除 |
+| `grep "text" file` | `Select-String "text" file` | 搜索文本 |
+| `curl url` | `Invoke-WebRequest url` | HTTP 请求 |
+| `ps` | `Get-Process` | 查看进程 |
+| `export VAR=val` | `$env:VAR = "val"` | 设置环境变量 |
 
 ## 推荐资源
 

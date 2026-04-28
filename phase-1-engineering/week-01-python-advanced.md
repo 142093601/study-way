@@ -7,45 +7,50 @@
 
 ## 📋 开始之前（周一早上 9:00，花 30 分钟）
 
-### 环境准备
+### 环境准备（Windows）
 
-```bash
+> 以下所有命令在 **PowerShell** 或 **Windows Terminal** 中执行
+
+```powershell
 # 1. 确认 Python 版本（需要 3.10+）
-python3 --version
+python --version
 
-# 2. 安装 pyenv 管理 Python 版本（如果没有的话）
-# macOS:
-brew install pyenv
-# Linux:
-curl https://pyenv.run | bash
+# 如果没有 Python 或版本太低，去官网下载安装：
+# https://www.python.org/downloads/
+# 安装时勾选 "Add Python to PATH"
 
-# 3. 安装 Python 3.11
-pyenv install 3.11.9
-pyenv global 3.11.9
+# 2. 安装 uv（超快的 Python 包管理器，替代 pip）
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+# 安装后重启终端
 
-# 4. 安装 uv（超快的 Python 包管理器，替代 pip）
-curl -LsSf https://astral.sh/uv/install.sh | sh
+# 3. 创建本周的工作目录
+mkdir ~\ai-study\week01
+cd ~\ai-study\week01
 
-# 5. 创建本周的工作目录
-mkdir -p ~/ai-study/week01
-cd ~/ai-study/week01
-
-# 6. 创建虚拟环境
+# 4. 创建虚拟环境
 uv venv .venv
-source .venv/bin/activate
+.venv\Scripts\activate
+# 激活后命令行前面会出现 (.venv) 标记
 
-# 7. 安装本周需要的包
+# 5. 安装本周需要的包
 uv pip install pydantic httpx pytest ruff mypy
 ```
 
 ### 创建项目结构
 
-```bash
-mkdir -p week01/{day1,day2,day3,day4,day5,tests}
-touch week01/__init__.py
-touch week01/day1/__init__.py
+```powershell
+mkdir week01\day1
+mkdir week01\day2
+mkdir week01\day3
+mkdir week01\day4
+mkdir week01\day5
+mkdir week01\tests
+New-Item week01\__init__.py -ItemType File
+New-Item week01\day1\__init__.py -ItemType File
 # ... 以此类推
 ```
+
+> **💡 提示**：Windows 上也可以用 Git Bash 执行 Linux 风格的命令，但建议统一用 PowerShell，避免混淆。
 
 ---
 
