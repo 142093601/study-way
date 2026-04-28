@@ -1,4 +1,4 @@
-# 🚀 AI 全栈工程师学习路线
+# 🚀 AI 全栈工程师学习路线（v2 修订版）
 
 > 针对信息与计算科学专业应届毕业生定制
 > 预计周期：4 个月全职学习
@@ -6,50 +6,15 @@
 ## 路线图总览
 
 ```
-第1月          第2月          第3月          第4月
-┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐
-│ 工程基础  │→│ AI 基础   │→│ AI 工程   │→│ 项目+面试 │
-│ Python   │  │ ML/DL    │  │ RAG      │  │ 项目实战  │
-│ Docker   │  │ LLM      │  │ Agent    │  │ 算法刷题  │
-│ FastAPI  │  │ Prompt   │  │ 部署     │  │ 系统设计  │
-│ React    │  │ Engineering│ │ MCP     │  │ 模拟面试  │
-└──────────┘  └──────────┘  └──────────┘  └──────────┘
-```
-
-## 目录结构
-
-```
-study-way/
-├── README.md                          ← 你在这里
-├── phase-1-engineering/               # 第一阶段：工程基础（第1-4周）
-│   ├── week-01-python-advanced.md
-│   ├── week-02-git-docker.md
-│   ├── week-03-fastapi.md
-│   ├── week-04-frontend-react.md
-│   └── projects/
-├── phase-2-ai-fundamentals/           # 第二阶段：AI 基础（第5-8周）
-│   ├── week-05-ml-review.md
-│   ├── week-06-deep-learning.md
-│   ├── week-07-llm-basics.md
-│   └── week-08-prompt-engineering.md
-├── phase-3-ai-engineering/            # 第三阶段：AI 工程实战（第9-12周）
-│   ├── week-09-rag.md
-│   ├── week-10-agent.md
-│   ├── week-11-model-deployment.md
-│   └── week-12-mcp-advanced.md
-├── phase-4-projects/                  # 第四阶段：项目实战（第13-14周）
-│   ├── project-1-rag-qa.md
-│   ├── project-2-multi-agent.md
-│   └── project-3-model-finetune.md
-├── phase-5-interview/                 # 第五阶段：面试冲刺（第15-17周）
-│   ├── week-15-algorithm.md
-│   ├── week-16-system-design.md
-│   └── week-17-project-stories.md
-└── resources/
-    ├── books.md
-    ├── papers.md
-    ├── tools.md
-    └── communities.md
+第1月              第2月              第3月              第4月
+┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+│  工程基础     │→│  AI 基础      │→│  AI 工程实战  │→│  项目+面试    │
+│              │  │              │  │              │  │              │
+│ W1: Python   │  │ W5: ML 基础  │  │ W9: RAG      │  │ W13-14: 项目 │
+│ W2: Git/Docker│  │ W6: DL + PyTorch│ W10: Agent  │  │ W15: 算法    │
+│ W3: FastAPI  │  │ W7: LLM 原理  │  │ W11: 部署    │  │ W16: 系统设计│
+│ W4: React    │  │ W8: Prompt Eng│  │ W12: MCP     │  │ W17: 面试    │
+└──────────────┘  └──────────────┘  └──────────────┘  └──────────────┘
 ```
 
 ## 学习原则
@@ -58,14 +23,26 @@ study-way/
 2. **项目驱动学习** — 不要等"准备好了"再做项目，边学边做
 3. **公开学习** — 所有练习推到 GitHub，面试官看的是你的持续性
 4. **每天 8 小时** — 上午学新知识，下午写代码，晚上复盘记笔记
+5. **成本敏感** — 优先用免费/低成本方案，不依赖付费 API
 
 ## 每周节奏
 
 | 时间 | 内容 |
 |------|------|
-| 周一~周五 | 按计划学习 + 写代码 |
+| 周一~周五 | 按计划学习 + 写代码（每天 8 小时） |
 | 周六 | 整理笔记、写博客、完善项目 |
 | 周日 | 休息 or 轻松阅读技术文章 |
+
+## 成本预算
+
+| 项目 | 方案 | 月费用 |
+|------|------|--------|
+| LLM API | 通义千问（免费额度）/ DeepSeek（便宜） | ¥0-50 |
+| 云服务器 | 阿里云学生机 / 本机 Docker | ¥0-30 |
+| GPU | Google Colab 免费版 / Kaggle Notebooks | ¥0 |
+| 向量数据库 | ChromaDB（本地免费） | ¥0 |
+| 域名 | 不需要 | ¥0 |
+| **总计** | | **¥0-80/月** |
 
 ## 进度追踪
 
@@ -86,6 +63,16 @@ study-way/
 
 > 策略：**补工程短板的同时，用数学优势深入理解 AI 原理。**
 > 面试时能讲清数学原理的工程师，比只会调 API 的强太多。
+
+## 调整说明（v2 vs v1）
+
+| 项目 | v1 问题 | v2 调整 |
+|------|---------|---------|
+| ML/DL 阶段 | 2 周塞太多内容 | ML 拆为基础+实战，DL 聚焦核心 |
+| 项目时间 | 3 个项目 2 周 | 项目贯穿学习期，W13-14 做整合 |
+| API 成本 | 没提 | 增加成本预算，优先免费方案 |
+| 前端遗忘 | 学完 4 周不用 | 项目中持续使用前端 |
+| 每周深度 | W02-12 太薄 | 全部补充详细版 |
 
 ---
 
